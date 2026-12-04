@@ -10,16 +10,18 @@
 
 ## 1. Project Overview
 
-Clinical drug dosing regimens must maintain plasma drug concentrations strictly between the **Minimum Effective Concentration (\(\text{MEC} = 4.0\text{ mg/L}\))** and the **Minimum Toxic Concentration (\(\text{MTC} = 16.0\text{ mg/L}\))**. This project implements an end-to-end, Object-Oriented Programming (OOP) computational pharmacokinetics platform in Python/NumPy from scratch to model oral antibiotic absorption, multi-organ steady-state equilibrium, therapeutic-window timing, sparse clinical blood-draw reconstruction, and numerical differentiation stability.
+Clinical drug dosing regimens must maintain plasma drug concentrations strictly between the **Minimum Effective Concentration (MEC = 4.0 mg/L)** and the **Minimum Toxic Concentration (MTC = 16.0 mg/L)**. This project implements an end-to-end, Object-Oriented Programming (OOP) computational pharmacokinetics platform in Python/NumPy from scratch to model oral antibiotic absorption, multi-organ steady-state equilibrium, therapeutic-window timing, sparse clinical blood-draw reconstruction, and numerical differentiation stability.
 
 ### Assigned Physiological & Model Parameters
 
-- **Oral Dose & Bioavailability:** \(D*0 = 500\text{ mg}\), \(F*{\text{bio}} = 0.82\), \(V_d = 32.0\text{ L}\) (70 kg adult model)
-- **Bateman Plasma Concentration Model (\(t \in [0, 24]\text{ h}\)):**
+- **Oral Dose & Bioavailability:** D₀ = 500 mg, F_bio = 0.82, V_d = 32.0 L (70 kg adult model)
+- **Bateman Plasma Concentration Model (t ∈ [0, 24] h):**
 
-\[C(t) = 14.8e^{-0.42t} + 7.2e^{-0.085t} - 22.0e^{-1.45t} \quad [\text{mg/L}]\]
+```text
+C(t) = 14.8 * exp(-0.42 * t) + 7.2 * exp(-0.085 * t) - 22.0 * exp(-1.45 * t)   [mg/L]
+```
 
-- **Steady-State Infusion Rate:** \(Q\_{\text{in}} = 35.0\text{ mg/h}\) across 5 physiological compartments (GI Tract, Central Plasma, Peripheral Muscle, Liver, Kidneys)
+- **Steady-State Infusion Rate:** Q_in = 35.0 mg/h across 5 physiological compartments (GI Tract, Central Plasma, Peripheral Muscle, Liver, Kidneys)
 
 ---
 
@@ -67,15 +69,15 @@ jupyter nbconvert --to notebook --execute notebooks/main_analysis.ipynb --inplac
 
 All custom numerical algorithms were verified against analytical derivatives, physical mass-conservation laws, and NumPy reference solvers:
 
-| Workstream & Benchmark                               | Numerical Result                                                                                    | Verification Status                     |
-| :--------------------------------------------------- | :-------------------------------------------------------------------------------------------------- | :-------------------------------------- | -------------------- | --------------------- |
-| **Initial Plasma Boundary Condition**                | $C(0) = 0.0000000000000000\text{ mg/L}$                                                             | Passed ($< 10^{-15}$)                   |
-| **5-Compartment Steady-State Conservation**          | $\sum \text{CL}_{\text{ext},i} C_i = 35.000000000000\text{ mg/h}$                                   | Passed ($= Q_{\text{in}}$)              |
-| **Peak Concentration & Time ($C'(t)=0$)**            | $t_{\text{peak}} = 1.6626\text{ h}$, $C_{\max} = 11.4648\text{ mg/L}$                               | Passed ($                               | C'(t\_{\text{peak}}) | < 10^{-12}, C'' < 0$) |
-| **Therapeutic Window ($C(t) \ge 4.0\text{ mg/L}$)**  | $t_{\text{on}} = 0.2546\text{ h}$, $t_{\text{off}} = 8.4421\text{ h}$, Duration $= 8.1875\text{ h}$ | Verified via Bisection, Secant & Newton |
-| **Maximum Safe Dose Multiplier ($\text{MTC} = 16$)** | $1.3956\times$ ($697.79\text{ mg}$ max single oral dose)                                            | Verified                                |
-| **Newton-Raphson Convergence Slope**                 | Empirical order $p \approx 2.00$                                                                    | Confirmed quadratic convergence         |
-| **Chebyshev vs. Uniform Interpolation ($n=13$)**     | Eliminates late-clearance Runge oscillation ($[18, 24]\text{ h}$)                                   | Verified via Lagrange & Newton forms    |
+| Workstream & Benchmark                           | Numerical Result                                         | Verification Status                       |
+| :----------------------------------------------- | :------------------------------------------------------- | :---------------------------------------- |
+| **Initial Plasma Boundary Condition**            | C(0) = 0.0000000000000000 mg/L                           | Passed (< 10⁻¹⁵)                          |
+| **5-Compartment Steady-State Conservation**      | ∑ CL_ext,i · C_i = 35.000000000000 mg/h                  | Passed (= Q_in)                           |
+| **Peak Concentration & Time (C'(t) = 0)**        | t_peak = 1.6626 h, C_max = 11.4648 mg/L                  | Passed (abs(C'(t_peak)) < 10⁻¹², C'' < 0) |
+| **Therapeutic Window (C(t) ≥ 4.0 mg/L)**         | t_on = 0.2546 h, t_off = 8.4421 h, Duration = 8.1875 h   | Verified via Bisection, Secant & Newton   |
+| **Maximum Safe Dose Multiplier (MTC = 16)**      | 1.3956× (697.79 mg max single oral dose)                 | Verified                                  |
+| **Newton-Raphson Convergence Slope**             | Empirical order p ≈ 2.00                                 | Confirmed quadratic convergence           |
+| **Chebyshev vs. Uniform Interpolation (n = 13)** | Eliminates late-clearance Runge oscillation ([18, 24] h) | Verified via Lagrange & Newton forms      |
 
 ---
 
