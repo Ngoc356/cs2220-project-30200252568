@@ -69,15 +69,15 @@ jupyter nbconvert --to notebook --execute notebooks/main_analysis.ipynb --inplac
 
 All custom numerical algorithms were verified against analytical derivatives, physical mass-conservation laws, and NumPy reference solvers:
 
-| Workstream & Benchmark                           | Numerical Result                                         | Verification Status                       |
-| :----------------------------------------------- | :------------------------------------------------------- | :---------------------------------------- |
-| **Initial Plasma Boundary Condition**            | C(0) = 0.0000000000000000 mg/L                           | Passed (< 10⁻¹⁵)                          |
-| **5-Compartment Steady-State Conservation**      | ∑ CL_ext,i · C_i = 35.000000000000 mg/h                  | Passed (= Q_in)                           |
-| **Peak Concentration & Time (C'(t) = 0)**        | t_peak = 1.6626 h, C_max = 11.4648 mg/L                  | Passed (abs(C'(t_peak)) < 10⁻¹², C'' < 0) |
-| **Therapeutic Window (C(t) ≥ 4.0 mg/L)**         | t_on = 0.2546 h, t_off = 8.4421 h, Duration = 8.1875 h   | Verified via Bisection, Secant & Newton   |
-| **Maximum Safe Dose Multiplier (MTC = 16)**      | 1.3956× (697.79 mg max single oral dose)                 | Verified                                  |
-| **Newton-Raphson Convergence Slope**             | Empirical order p ≈ 2.00                                 | Confirmed quadratic convergence           |
-| **Chebyshev vs. Uniform Interpolation (n = 13)** | Eliminates late-clearance Runge oscillation ([18, 24] h) | Verified via Lagrange & Newton forms      |
+| Workstream & Benchmark                           | Numerical Result                                       | Verification Status                       |
+| :----------------------------------------------- | :----------------------------------------------------- | :---------------------------------------- |
+| **Initial Plasma Boundary Condition**            | C(0) = 0.0000000000000000 mg/L                         | Passed (< 10⁻¹⁵)                          |
+| **5-Compartment Steady-State Conservation**      | ∑ CL_ext,i · C_i = 35.000000000000 mg/h                | Passed (= Q_in)                           |
+| **Peak Concentration & Time (C'(t) = 0)**        | t_peak = 1.4440 h, C_max = 11.73 mg/L                  | Passed (abs(C'(t_peak)) < 10⁻¹², C'' < 0) |
+| **Therapeutic Window (C(t) ≥ 4.0 mg/L)**         | t_on = 0.1874 h, t_off = 8.3181 h, Duration = 8.1307 h | Verified via Bisection, Secant & Newton   |
+| **Maximum Safe Dose Multiplier (MTC = 16)**      | 1.3643× (682.16 mg max single oral dose)               | Verified                                  |
+| **Newton-Raphson Convergence Slope**             | Empirical order p ≈ 2.00                               | Confirmed quadratic convergence           |
+| **Chebyshev vs. Uniform Interpolation (n = 13)** | L_∞ error reduced from 0.4943 to 0.0451 mg/L           | Verified via Lagrange & Newton forms      |
 
 ---
 
